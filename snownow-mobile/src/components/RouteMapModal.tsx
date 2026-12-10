@@ -482,7 +482,10 @@ export function RouteMapModal({ visible, onClose, session }: RouteMapModalProps)
 </body>
 </html>`;
   }, [coordinates, initialTheme]);
-
+    const webMapSrc = useMemo(
+    () => (Platform.OS === 'web' ? URL.createObjectURL(new Blob([mapHtml], { type: 'text/html' })) : undefined),
+    [mapHtml]
+  );
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={styles.modalOverlay}>
@@ -544,7 +547,7 @@ export function RouteMapModal({ visible, onClose, session }: RouteMapModalProps)
             {coordinates.length > 0 ? (
               Platform.OS === 'web' ? (
                 createElement('iframe', {
-                  srcDoc: mapHtml,
+                  src: webMapSrc,
                   style: { width: '100%', height: '100%', border: 'none' },
                 })
               ) : (
