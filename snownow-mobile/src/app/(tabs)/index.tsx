@@ -1,7 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useMemo, useState } from 'react';
+import { createElement, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -148,6 +149,12 @@ export default function PistesScreen() {
               <Text style={styles.retryText}>Torna-ho a provar</Text>
             </Pressable>
           </View>
+        ) : Platform.OS === 'web' ? (
+          createElement('iframe', {
+            key: mapUrl,
+            src: mapUrl,
+            style: { flex: 1, width: '100%', height: '100%', border: 'none', borderRadius: 12 },
+          })
         ) : (
           <WebView
             key={mapUrl}
